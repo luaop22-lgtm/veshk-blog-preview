@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Сценарии навигации по блогу ВЭШ — прототип</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background:#fff; }
+    .demo-bar { position:sticky; top:0; z-index:20; padding:13px 0; background:#192c33; color:#fff; box-shadow:0 4px 16px #13242b24; }
+    .demo-bar .wrap { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .demo-bar strong { font-size:14px; }
+    .demo-choices { display:flex; flex-wrap:wrap; gap:6px; }
+    .demo-choices button { min-height:38px; padding:7px 12px; border:1px solid #9db0b6; background:transparent; color:#fff; font-size:13px; }
+    .demo-choices button.active { background:#fff; color:#192c33; }
+    .demo-bar small { color:#bbcccf; }
+    .demo-hero { padding:48px 0 42px; color:#fff; background:linear-gradient(90deg,rgba(14,31,41,.79),rgba(14,31,41,.26)),url('hero.png') center 48% / cover; }
+    .demo-hero h1 { margin:0 0 12px; font-size:clamp(54px,8vw,100px); font-weight:400; line-height:1; letter-spacing:-.06em; }
+    .demo-hero p { max-width:620px; margin:0; font-size:18px; }
+    .demo-head { padding-top:32px; }
+    .demo-crumb { color:#607c88; font-size:14px; }
+    .demo-crumb button { padding:0; border:0; background:none; color:inherit; text-decoration:underline; }
+    .demo-head h1 { margin:15px 0 6px; font-size:clamp(29px,3vw,42px); font-weight:400; }
+    .demo-head p { margin:0; color:var(--muted); }
+    .demo-route { margin-top:17px; padding:10px 13px; border-left:3px solid #607c88; background:#f1f6f8; color:#425860; font:13px/1.45 Consolas,monospace; overflow-wrap:anywhere; }
+    .demo-note { margin:16px 0 0; color:#5f6b70; font-size:13px; }
+    .demo-filters { padding-top:34px; }
+    .demo-filters .category-row { margin-top:14px; }
+    .demo-filters .summary { margin:20px 0; }
+    .demo-controls { display:grid; grid-template-columns:1fr minmax(250px,320px); align-items:end; gap:20px; }
+    .demo-controls.only-search { display:block; }
+    .demo-controls.only-search .demo-search { max-width:320px; }
+    .demo-search { display:flex; height:44px; border:1px solid #adb9bd; }
+    .demo-search input { width:100%; min-width:0; padding:0 12px; border:0; outline:0; }
+    .demo-search button { width:48px; border:0; background:#b3272d; color:#fff; font-size:20px; }
+    .demo-chip { position:relative; }
+    .demo-chip em { margin-left:5px; font-size:12px; font-style:normal; opacity:.72; }
+    .demo-chip:disabled { opacity:.48; }
+    .demo-filter-note { margin:13px 0 0; color:#596b72; font-size:14px; }
+    .demo-presets { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0; }
+    .demo-presets button { padding:8px 11px; border:1px solid #b9c6ca; background:#fff; color:#344a53; font-size:13px; }
+    .demo-presets button:hover { border-color:#b3272d; }
+    .demo-placeholder { display:grid; place-items:center; width:100%; aspect-ratio:1.64; background:#e9f1f3; color:#58727e; font-size:20px; }
+    .demo-grid { padding-top:4px; }
+    .demo-grid .material-card { min-height:350px; }
+    .demo-grid .material-heading { min-height:128px; }
+    .demo-grid .material-title { font-size:clamp(18px,1.5vw,22px); }
+    .demo-grid .material-image { margin-top:auto; }
+    .demo-detail { padding:38px 0 90px; }
+    .demo-detail h1 { max-width:860px; margin:22px 0; font-size:clamp(30px,4vw,48px); font-weight:400; line-height:1.15; }
+    .demo-detail p { max-width:760px; color:#52646c; line-height:1.6; }
+    .demo-detail .demo-route { max-width:760px; }
+    .demo-results { min-height:40vh; padding-bottom:50px; }
+    .demo-more { margin-top:28px; }
+    .demo-message { padding:24px; background:#f1f6f8; }
+    .demo-message p { margin:0 0 14px; }
+    .demo-message button { border:0; padding:10px 16px; background:#b3272d; color:#fff; }
+    .demo-after { padding:42px 0 62px; background:#f1f6f8; }
+    .demo-after h2 { margin:0 0 10px; font-size:28px; font-weight:400; }
+    .demo-after p { max-width:670px; margin:0; color:#5d6c72; }
+    .demo-explainer { padding:30px 0 45px; border-top:1px solid var(--line); color:#5d6c72; font-size:14px; }
+    .demo-explainer p { max-width:850px; margin:0; }
+    @media(max-width:760px){.demo-bar .wrap{align-items:flex-start; flex-direction:column; gap:9px}.demo-controls{grid-template-columns:1fr}.demo-hero{padding-block:36px}.demo-grid .material-card{min-height:0}.demo-grid .material-heading{min-height:0}.demo-filters{padding-top:24px}}
+  </style>
+  <script defer src="navigation-scenarios.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scenario-main">К материалам</a>
+  <div class="demo-bar">
+    <div class="wrap">
+      <div><strong>Сценарии навигации по блогу</strong><br><small>Демонстрация двух вариантов. Это не утверждённые URL или классификация материалов.</small></div>
+      <div class="demo-choices" role="group" aria-label="Вариант поведения кнопки">
+        <button id="mode-inline" type="button">А · раскрыть на главной</button>
+        <button id="mode-catalog" type="button">Б · открыть каталог</button>
+      </div>
+    </div>
+  </div>
+  <header class="demo-hero" id="hero">
+    <div class="wrap"><h1>БЛОГ</h1><p>Делимся полезным видео от экспертов, публикуем статьи, кейсы и материалы о развитии бизнеса и людей.</p></div>
+  </header>
+  <main id="scenario-main">
+    <div class="wrap demo-head" id="catalog-head" hidden>
+      <nav class="demo-crumb" aria-label="Хлебные крошки"><button id="back-home" type="button">Блог</button> / <span id="crumb-current">Все материалы</span></nav>
+      <h1 id="catalog-title">Все материалы блога ВЭШ</h1>
+      <p>Выберите тему, одну или несколько категорий либо уточните запрос.</p>
+    </div>
+    <section class="wrap demo-filters" aria-label="Поиск и фильтры">
+      <div class="demo-controls">
+        <div id="demo-topic-group"><p class="filter-label">Темы</p><div class="chips" id="demo-topics"></div></div>
+        <form class="demo-search" id="demo-search-form" role="search"><input id="demo-search" type="search" placeholder="Поиск по материалам" aria-label="Поиск по материалам"><button type="submit" aria-label="Найти">⌕</button></form>
+      </div>
+      <div class="category-row"><p class="filter-label">Категории</p><div class="chips" id="demo-categories"></div></div>
+      <p class="demo-filter-note" id="demo-filter-note" hidden></p>
+      <div class="demo-presets" role="group" aria-label="Быстрые сценарии для проверки"><button type="button" data-preset="untagged">Кейс без темы</button><button type="button" data-preset="news">Только новости</button><button type="button" data-preset="mixed">Новости + кейсы</button><button type="button" data-preset="empty">Пустой поиск</button><button type="button" data-preset="all">Все материалы</button></div>
+      <div class="summary"><span id="demo-count" role="status"></span><button class="reset" id="demo-reset" type="button">Сбросить фильтры</button></div>
+      <div class="demo-route" id="demo-route"></div>
+      <p class="demo-note">Для проверки состояний здесь использован сокращённый набор материалов. Категории и темы в демонстрации не являются утверждённым справочником ВЭШ. Поиск в прототипе проверяет только заголовки; алгоритм поиска для сайта ещё нужно согласовать.</p>
+    </section>
+    <section class="wrap demo-results" aria-label="Выдача материалов">
+      <div class="material-grid demo-grid" id="demo-cards"></div>
+      <div class="demo-message" id="demo-empty" hidden><p>По вашему запросу материалов нет. Измените запрос или снимите фильтры.</p><button id="demo-edit-query" type="button">Изменить запрос</button> <button id="demo-empty-reset" type="button">Сбросить запрос и фильтры</button></div>
+      <button class="more-button demo-more" id="demo-more" type="button"></button>
+    </section>
+    <article class="wrap demo-detail" id="demo-detail" hidden>
+      <nav class="demo-crumb" aria-label="Хлебные крошки"><button id="detail-back-home" type="button">Блог</button> / <button id="detail-back-cases" type="button">Кейсы</button> / <span>Материал</span></nav>
+      <h1>Как фасилитационная сессия помогла компании увидеть свою уникальность</h1>
+      <p>Демонстрация материала типа «кейс» без назначенной темы. В хлебных крошках он остаётся в разделе «Кейсы»; тема для этого пути не требуется. Наличие или отсутствие темы у реального материала нужно проверить в редакционной разметке.</p>
+      <div class="demo-route">Предлагаемый URL после миграции: /blog/cases/kak-fasilitaczionnaya-sessiya-pomogla-sformirovat-evp-kompanii/</div>
+      <p><a href="https://veshk.ru/blog/kak-fasilitaczionnaya-sessiya-pomogla-sformirovat-evp-kompanii">Открыть опубликованный материал на сайте ВЭШ →</a></p>
+    </article>
+    <section class="demo-after" id="demo-after"><div class="wrap"><h2>Дальше на главной</h2><p>После ленты материалов в действующем прототипе идут кейсы, возможности ВЭШ и материалы об обучении. Здесь они свернуты, чтобы можно было сравнить поведение выдачи.</p></div></section>
+    <div class="wrap demo-explainer"><p><strong>Как проверить:</strong> нажмите «Показать больше» в обоих вариантах, воспользуйтесь быстрыми сценариями, попробуйте изменить запрос и вернитесь к главной через «Блог». Адрес в голубой строке показывает обсуждаемый вариант структуры, а не адрес файла прототипа.</p></div>
+  </main>
+</body>
+</html>

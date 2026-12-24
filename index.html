@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Блог ВЭШ — прототип главной</title>
+  <meta name="description" content="Статьи, кейсы и полезные материалы ВЭШ о развитии бизнеса и людей.">
+  <meta name="theme-color" content="#192c33">
+  <link rel="stylesheet" href="styles.css">
+  <script src="materials-data.js" defer></script>
+  <script src="sheet-materials.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Перейти к материалам</a>
+  <div class="hero">
+    <div class="wrap">
+      <header class="site-header">
+        <div class="topline">
+          <a class="logo" href="https://veshk.ru/" aria-label="ВЭШ — главная"><img src="logo.svg" alt="" width="130" height="54"></a>
+          <div class="brand">Высшая экономическая школа<br>Образовательные решения для бизнеса</div>
+          <div class="header-actions">
+            <a href="https://lk.veshk.ru/" aria-label="Избранное">♡</a>
+            <a href="https://lk.veshk.ru/">КАБИНЕТ СТУДЕНТА</a>
+            <a href="https://veshk.ru/contacts">ПЕРЕЗВОНИТЕ МНЕ</a>
+            <span class="phone">+7 (343) 342-01-10</span>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Основное меню">
+          <a href="https://veshk.ru/mba">MBA</a>
+          <a href="https://veshk.ru/educational-programs">Программы обучения</a>
+          <a href="https://veshk.ru/corporative-trainings">Корпоративное обучение</a>
+          <a href="https://veshk.ru/online-programms">Онлайн-обучение</a>
+          <a href="https://veshk.ru/teachers">Преподаватели</a>
+          <a href="https://veshk.ru/about">О школе</a>
+          <a class="current" href="index.html" aria-current="page">Блог</a>
+          <a href="https://veshk.ru/contacts">Контакты</a>
+        </nav>
+      </header>
+      <div class="hero-inner">
+        <h1>БЛОГ</h1>
+        <div class="hero-copy">
+          <p>Делимся полезным видео от экспертов, публикуем статьи, кейсы и материалы о развитии бизнеса и людей.</p>
+          <div class="hero-actions">
+            <a class="hero-subscribe-link" href="#subscribe">Подписаться на рассылку</a>
+            <a href="materials.html?category=%D0%9A%D0%B5%D0%B9%D1%81%D1%8B#catalog-controls">Смотреть кейсы <span aria-hidden="true">↗</span></a>
+            <a href="news.html">Читать новости <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="wrap filters" id="materials" aria-label="Материалы блога">
+      <h2 class="sr-only">Материалы блога</h2>
+      <div id="catalog-controls"></div>
+      <p class="home-draft-note">Темы и категории взяты из таблицы. Поиск в прототипе работает по заголовкам.</p>
+      <div class="material-grid" id="cards"></div>
+      <a class="more-button" href="materials.html#catalog-controls">Все материалы блога</a>
+    </section>
+
+    <section class="case-section" id="cases">
+      <div class="wrap">
+        <div class="section-head"><h2>Наши кейсы</h2></div>
+        <div class="case-feature-grid">
+          <article class="case-feature-card">
+            <a href="article.html?article=case"><span class="case-feature-image"><img src="case-logo-reglab.png" alt="" loading="lazy"></span><h3>«Мы — IT-завод»: как на фасилитационной сессии родилась идея, объединившая компанию</h3><time datetime="2026-10-29">29 октября 2026</time></a>
+          </article>
+          <article class="case-feature-card">
+            <a href="https://veshk.ru/blog/kak-uvelichit-effektivnost-b2b-prodazh-kejs"><span class="case-feature-image"><img src="case-anonymous-b2b.jpg" alt="" loading="lazy"></span><h3>Сложные B2B-продажи: как перестать «врезаться в забор» и научиться слышать клиента</h3><time datetime="2026-09-04">4 сентября 2026</time></a>
+          </article>
+          <article class="case-feature-card">
+            <a href="https://veshk.ru/blog/business-simulation-100-tonn-montazh"><span class="case-feature-image"><img src="case-logo-100-tonn.png" alt="" loading="lazy"></span><h3>Бизнес-симуляция как мультивитамин для развития: кейс ГК «100 тонн»</h3><time datetime="2026-09-02">2 сентября 2026</time></a>
+          </article>
+        </div>
+        <a class="more-button" href="materials.html?category=%D0%9A%D0%B5%D0%B9%D1%81%D1%8B#catalog-controls">Все кейсы</a>
+      </div>
+    </section>
+
+    <section class="opportunities" id="opportunities">
+      <div class="wrap">
+        <div class="section-head"><h2>Больше возможностей с ВЭШ</h2></div>
+        <div class="opportunity-grid">
+          <a class="opportunity-card" href="https://mk.veshk.ru/"><div class="opportunity-top"><h3>Бесплатные мероприятия</h3><span class="opportunity-arrow" aria-hidden="true">→</span></div><p>Вебинары, кейсы и мастер-классы с экспертами.</p><span class="opportunity-image"><img src="assets/opportunities/events.png" alt="" loading="lazy"></span></a>
+          <a class="opportunity-card" href="https://lk.veshk.ru/demo"><div class="opportunity-top"><h3>Бесплатные онлайн-курсы</h3><span class="opportunity-arrow" aria-hidden="true">→</span></div><p>Изучайте новые темы и знакомьтесь с экспертами ВЭШ.</p><span class="opportunity-image"><img src="assets/opportunities/courses.png" alt="" loading="lazy"></span></a>
+          <a class="opportunity-card" href="https://t.me/hr_rassol" target="_blank" rel="noopener noreferrer"><div class="opportunity-top"><h3>HR-сообщество «Рассол»</h3><span class="opportunity-arrow" aria-hidden="true">→</span></div><p>Для развития и поддержки HR-специалистов, которые ценят проверенную информацию, глубокую экспертизу и живое общение.</p><span class="opportunity-image"><img src="assets/opportunities/community.png" alt="" loading="lazy"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="opportunities-compact" aria-labelledby="opportunities-compact-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="opportunities-compact-title">Больше возможностей с ВЭШ</h2></div>
+        <div class="opportunities-compact-grid">
+          <a class="opportunities-compact-card" href="https://lk.veshk.ru/demo"><img src="assets/opportunities/figma/courses.svg" alt="" loading="lazy"><h3>Бесплатные курсы</h3><p>Онлайн-курсы для аналитиков, руководителей, менеджеров по продажам и HR.</p><span class="compact-card-action">Перейти к курсам</span></a>
+          <a class="opportunities-compact-card" href="https://mk.veshk.ru/"><img src="assets/opportunities/figma/events.svg" alt="" loading="lazy"><h3>Бесплатные мероприятия</h3><p>Вебинары, кейсы и мастер-классы с экспертами.</p><span class="compact-card-action">Смотреть мероприятия</span></a>
+          <a class="opportunities-compact-card" href="https://t.me/hr_rassol" target="_blank" rel="noopener noreferrer"><img src="assets/opportunities/figma/community.svg" alt="" loading="lazy"><h3>HR-сообщество «Рассол»</h3><p>Сообщество для HR-специалистов, которые ценят проверенную информацию, глубокую экспертизу и живое общение.</p><span class="compact-card-action">Перейти в канал сообщества</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="learning">
+      <div class="wrap">
+        <div class="section-head"><h2>Как устроено обучение в ВЭШ</h2></div>
+        <div class="guide-grid">
+          <a class="guide-card" href="https://edu.veshk.ru/online-veshk"><h3>Как проходят онлайн-занятия?</h3><span class="card-action">Подробнее</span></a>
+          <a class="guide-card" href="https://edu.veshk.ru/mba-dlya-rukovoditeley-i-predprinimateley"><h3>Как устроено обучение на MBA в ВЭШ?</h3><span class="card-action">Подробнее</span></a>
+          <a class="guide-card" href="https://edu.veshk.ru/about-dpo"><h3>Что такое дополнительное профессиональное образование (ДПО)?</h3><span class="card-action">Подробнее</span></a>
+          <a class="guide-card" href="https://edu.veshk.ru/game"><h3>Какие бизнес-игры есть в ВЭШ?</h3><span class="card-action">Подробнее</span></a>
+          <a class="guide-card" href="https://veshk.ru/blog/korporativnoe-obuchenie-personala-celi-formaty-i-polza-dlya-biznesa"><h3>Когда компании нужно корпоративное обучение?</h3><span class="card-action">Подробнее</span></a>
+          <a class="guide-card" href="https://veshk.ru/blog/kak-fasilitatsiya-razgruzhayet-rukovoditelya-i-vovlekayet-komandu-v-rabotu"><h3>Как фасилитация помогает команде договориться?</h3><span class="card-action">Подробнее</span></a>
+          <a class="guide-card" href="https://veshk.ru/blog/chto-takoe-strategicheskaya-sessiya-zachem-nuzhna-kompanii"><h3>Зачем компании стратегическая сессия?</h3><span class="card-action">Подробнее</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="subscribe" id="subscribe">
+      <div class="wrap subscribe-inner"><h2>Получайте полезную информацию и предложения<br>о скидках первыми — подпишитесь на нас</h2><form class="subscribe-form"><div class="subscribe-fields"><label><span>Эл. почта</span><input type="email" name="email" autocomplete="email" required aria-label="Эл. почта"></label><label><span>Имя</span><input type="text" name="name" autocomplete="name" required aria-label="Имя"></label><button type="submit">Подписаться</button></div><label class="subscribe-consent"><input type="checkbox" required><span>Я соглашаюсь с <a href="https://veshk.ru/information/politika-konfidencialnosti">Политикой обработки персональных данных</a> и даю согласие на их обработку и получение информационных сообщений</span></label></form></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap"><span>ВЭШ · Высшая экономическая школа</span><span>Концепт главной блога · 2026</span></div></footer>
+
+  <dialog id="subscribe-dialog" aria-labelledby="subscribe-title">
+    <button type="button" class="dialog-close" id="close-subscribe" aria-label="Закрыть">×</button>
+    <h2 id="subscribe-title">Получайте полезное в письмах</h2>
+    <p>Новые статьи, открытые встречи и подборки по вашим задачам.</p>
+    <form id="dialog-form" class="dialog-form"><label>Ваше имя<input name="name" autocomplete="name" required></label><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label class="consent"><input type="checkbox" required>Согласен(на) на обработку персональных данных и получение информационных сообщений</label><button type="submit">Подписаться</button></form>
+    <p class="dialog-note">Демонстрационный макет: данные не отправляются.</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#192c33">
+  <title>Материал блога ВЭШ — прототип</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="materials-data.js" defer></script>
+  <script src="sheet-materials.js" defer></script>
+  <script src="article-data.js" defer></script>
+  <script src="article-data-extra.js" defer></script>
+  <script src="article.js" defer></script>
+</head>
+<body data-page="article">
+  <a class="skip-link" href="#article-main">Перейти к материалу</a>
+  <header class="inner-header">
+    <div class="wrap">
+      <div class="topline">
+        <a class="logo" href="index.html" aria-label="ВЭШ — главная блога"><img src="logo.svg" alt="" width="130" height="54"></a>
+        <div class="brand">Высшая экономическая школа<br>Образовательные решения для бизнеса</div>
+        <div class="header-actions">
+          <a href="https://lk.veshk.ru/" aria-label="Избранное">♡</a>
+          <a href="https://lk.veshk.ru/">КАБИНЕТ СТУДЕНТА</a>
+          <a href="https://veshk.ru/contacts">ПЕРЕЗВОНИТЕ МНЕ</a>
+          <span class="phone">+7 (343) 342-01-10</span>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="https://veshk.ru/mba">MBA</a>
+        <a href="https://veshk.ru/educational-programs">Программы обучения</a>
+        <a href="https://veshk.ru/corporative-trainings">Корпоративное обучение</a>
+        <a href="https://veshk.ru/online-programms">Онлайн-обучение</a>
+        <a href="https://veshk.ru/teachers">Преподаватели</a>
+        <a href="https://veshk.ru/about">О школе</a>
+        <a class="current" href="index.html">Блог</a>
+        <a href="https://veshk.ru/contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+  <main id="article-main" class="wrap article-layout">
+    <nav id="article-breadcrumbs" class="breadcrumbs" aria-label="Хлебные крошки"></nav>
+    <article>
+      <div id="article-visual"></div>
+      <header class="article-head">
+        <div class="article-kicker"><time id="article-date"></time></div>
+        <h1 id="article-title"></h1>
+        <div id="article-intro" class="article-intro"></div>
+      </header>
+      <nav id="article-toc" class="article-toc hidden" aria-label="Содержание статьи"></nav>
+      <div id="article-body" class="article-body"></div>
+      <nav class="article-taxonomy" aria-label="Тема и категория материала">
+        <a id="article-topic" class="article-topic"></a>
+        <a id="article-category" class="article-category"></a>
+      </nav>
+      <div class="article-share" aria-label="Поделиться материалом">
+        <span>Поделиться</span>
+        <a id="share-vk" href="#" target="_blank" rel="noopener noreferrer" aria-label="Поделиться во ВКонтакте">ВК</a>
+        <button id="share-copy" type="button" aria-label="Скопировать ссылку на материал" title="Скопировать ссылку"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"/></svg></button>
+        <span id="share-status" role="status" aria-live="polite"></span>
+      </div>
+      <section id="article-related" class="article-related" aria-labelledby="related-heading">
+        <div class="article-related-head"><h2 id="related-heading">Материалы по теме</h2><a id="all-topic">Все материалы по теме ↗</a></div>
+        <div id="related-grid" class="article-related-grid"></div>
+      </section>
+    </article>
+  </main>
+  <section class="subscribe article-subscribe"><div class="wrap subscribe-inner"><div><h2>Получайте полезное в письмах</h2><p>Новые статьи, кейсы и открытые встречи ВЭШ.</p></div><form id="article-subscribe-form"><input type="email" required placeholder="Ваш e-mail" aria-label="Ваш e-mail"><button type="submit">Подписаться</button></form></div><p class="wrap demo-note">Демонстрационная форма: данные не отправляются.</p></section>
+  <footer class="footer"><div class="wrap"><span>ВЭШ · Высшая экономическая школа</span><span>Тестовая версия страниц материалов · 2026</span></div></footer>
+</body>
+</html>

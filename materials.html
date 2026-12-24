@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Все материалы блога ВЭШ — прототип</title>
+  <meta name="theme-color" content="#192c33">
+  <link rel="stylesheet" href="styles.css">
+  <script src="materials-data.js" defer></script>
+  <script src="sheet-materials.js" defer></script>
+  <script src="catalog.js" defer></script>
+</head>
+<body data-page="materials">
+  <a class="skip-link" href="#main">Перейти к материалам</a>
+  <div class="hero hero-listing">
+    <div class="wrap">
+      <header class="site-header">
+      <div class="topline">
+        <a class="logo" href="index.html" aria-label="ВЭШ — главная блога"><img src="logo.svg" alt="" width="130" height="54"></a>
+        <div class="brand">Высшая экономическая школа<br>Образовательные решения для бизнеса</div>
+        <div class="header-actions">
+          <a href="https://lk.veshk.ru/" aria-label="Избранное">♡</a>
+          <a href="https://lk.veshk.ru/">КАБИНЕТ СТУДЕНТА</a>
+          <a href="https://veshk.ru/contacts">ПЕРЕЗВОНИТЕ МНЕ</a>
+          <span class="phone">+7 (343) 342-01-10</span>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="https://veshk.ru/mba">MBA</a>
+        <a href="https://veshk.ru/educational-programs">Программы обучения</a>
+        <a href="https://veshk.ru/corporative-trainings">Корпоративное обучение</a>
+        <a href="https://veshk.ru/online-programms">Онлайн-обучение</a>
+        <a href="https://veshk.ru/teachers">Преподаватели</a>
+        <a href="https://veshk.ru/about">О школе</a>
+        <a class="current" href="index.html">Блог</a>
+        <a href="https://veshk.ru/contacts">Контакты</a>
+      </nav>
+      </header>
+      <div class="hero-inner">
+        <div class="listing-heading">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Блог</a><span aria-hidden="true">/</span><span id="listing-crumb">Все материалы блога</span></nav>
+          <h1 id="listing-title">Все материалы блога</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main id="main" class="wrap listing-main">
+    <div id="catalog-controls"></div>
+    <div class="catalog-status"><span id="result-count" role="status"></span><span class="draft-label">Темы и категории взяты из таблицы; поиск работает по заголовкам</span></div>
+    <div class="material-grid" id="cards"></div>
+    <button class="more-button hidden" id="show-more" type="button">Показать больше</button>
+    <div id="empty" class="empty hidden" role="status">
+      <h2>По вашему запросу ничего не нашлось</h2>
+      <p>Попробуйте изменить запрос или убрать одно из ограничений.</p>
+      <div class="empty-actions"><button id="clear-search" type="button">Очистить поиск</button></div>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap"><span>ВЭШ · Высшая экономическая школа</span><span>Тестовая версия каталога · 2026</span></div></footer>
+</body>
+</html>
