@@ -10,7 +10,7 @@
     return;
   }
 
-  const url = (name, value) => 'materials.html?' + new URLSearchParams({[name]:value});
+  const url = (name, value) => 'results.html?' + new URLSearchParams({[name]:value});
   const topicUrl = url('topic', data.topic);
   const sheetCategory = {'Статья':'Статьи', 'Записи вебинаров':'Записи вебинара'}[data.category] || data.category;
   const categoryUrl = url('category', sheetCategory);

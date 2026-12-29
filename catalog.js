@@ -26,7 +26,7 @@
     const type = document.createElement('a');
     type.className = 'material-type' + (item.category === 'Кейсы' ? ' case' : '');
     type.textContent = '#' + (isNews ? 'Новость' : label(item.category));
-    type.href = isNews ? 'news.html' : 'materials.html?category=' + encodeURIComponent(item.category) + '#catalog-controls';
+    type.href = isNews ? 'news.html' : 'results.html?category=' + encodeURIComponent(item.category);
     type.setAttribute('aria-label', isNews ? 'Все новости' : 'Материалы категории «' + label(item.category) + '»');
     const time = document.createElement('time');
     time.className = 'material-date';
@@ -98,6 +98,17 @@
     categories: new Set(query.getAll('category').filter(value => categories.includes(value))),
     q: query.get('q') || ''
   };
+  if (!isHome) {
+    const hasFilters = !!(state.topic || state.categories.size || state.q.trim());
+    if (location.pathname.endsWith('/materials.html') && hasFilters) {
+      location.replace('results.html' + location.search);
+      return;
+    }
+    if (location.pathname.endsWith('/results.html') && !hasFilters) {
+      location.replace('materials.html');
+      return;
+    }
+  }
   search.value = state.q;
   function openSearch() {
     searchForm.classList.add('open');
@@ -142,7 +153,7 @@
   }
   function listingUrl() {
     const p = params().toString();
-    return 'materials.html' + (p ? '?' + p : '');
+    return p ? 'results.html?' + p : 'materials.html';
   }
   function matches(item, topic = state.topic, chosen = state.categories, text = state.q) {
     return (!topic || item.topic === topic || item.additionalTopic === topic) &&
@@ -163,6 +174,9 @@
     else if (state.categories.size === 1) heading.textContent = [...state.categories][0];
     else if (state.categories.size > 1) heading.textContent = 'Материалы по выбранным категориям';
     else heading.textContent = 'Все материалы блога';
+    const filtered = !!params().toString();
+    document.querySelector('#listing-parent').classList.toggle('hidden', !filtered);
+    document.querySelector('#listing-parent-separator').classList.toggle('hidden', !filtered);
     document.querySelector('#listing-crumb').textContent = heading.textContent;
     document.title = heading.textContent + ' — блог ВЭШ (прототип)';
   }
@@ -238,7 +252,7 @@
     });
   } else {
     renderCards(materials.slice(0, 6));
-    document.querySelector('.more-button').href = listingUrl() + '#catalog-controls';
+    document.querySelector('.more-button').href = listingUrl();
   }
   update();
   requestAnimationFrame(() => {

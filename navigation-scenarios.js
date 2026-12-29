@@ -27,7 +27,7 @@ function route(){
   const params=new URLSearchParams();
   if(state.topic)params.set('topic',slug[state.topic]);
   if(state.categories.size)params.set('category',[...state.categories].map(x=>slug[x]).join(','));
-  return '/blog/materials/'+(params.size?'?'+params:'');
+  return params.size ? '/blog/results/?'+params : '/blog/materials/';
 }
 function title(){
   if(state.search)return 'Результаты по запросу «'+state.search+'»';
