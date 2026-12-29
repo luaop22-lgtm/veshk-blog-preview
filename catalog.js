@@ -199,7 +199,7 @@
     const el = event.target.closest('button[data-topic]');
     if (!el || el.disabled) return;
     state.topic = el.dataset.topic;
-    if (isHome) location.href = listingUrl() + '#catalog-controls';
+    if (isHome) location.href = listingUrl();
     else { syncUrl(); update(true); }
   });
   categoryWrap.addEventListener('click', event => {
@@ -209,13 +209,13 @@
     if (!value) state.categories.clear();
     else if (state.categories.has(value)) state.categories.delete(value);
     else state.categories.add(value);
-    if (isHome) location.href = listingUrl() + '#catalog-controls';
+    if (isHome) location.href = listingUrl();
     else { syncUrl(); update(true); }
   });
   document.querySelector('#search-form').addEventListener('submit', event => {
     event.preventDefault();
     state.q = search.value;
-    if (isHome) location.href = listingUrl() + '#catalog-controls';
+    if (isHome) location.href = listingUrl();
     else { syncUrl(); update(true); }
   });
   if (!isHome) {
