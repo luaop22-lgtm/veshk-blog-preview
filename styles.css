@@ -66,7 +66,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .topic-row.expanded .topic-toggle span { display: inline-block; transform: rotate(180deg); }
 .chip { min-height: 50px; padding: 8px 20px; border: 1px solid #afafaf; border-radius: 3px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 400; white-space: nowrap; }
 .chip:hover:not(:disabled) { border-color: var(--filter-blue); }
-.topic-row .chip.active { border-color: var(--filter-active); background: var(--filter-active); color: var(--ink); }
+.topic-row .chip.active { border-color: var(--filter-active); background: var(--filter-active); color: #fff; }
 .chip:disabled { opacity: .38; cursor: not-allowed; }
 .chip.more { border-style: dashed; }
 .search { width: 150px; flex: 0 0 150px; display: flex; flex-direction: column; align-items: flex-start; border: 0; }
