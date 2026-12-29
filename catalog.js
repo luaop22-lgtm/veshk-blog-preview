@@ -3,7 +3,7 @@
   const grid = document.querySelector('#cards');
   const sheetItems = window.BLOG_SHEET_ITEMS || [];
   const imageByUrl = new Map([...window.BLOG_MATERIALS, ...window.BLOG_NEWS].map(item => [item.url, item.image]));
-  const materials = sheetItems.map(item => ({...item, image: window.BLOG_SALES_IMAGES?.[item.url] || imageByUrl.get(item.url) || null})).sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+  const materials = sheetItems.map(item => ({...item, image: imageByUrl.get(item.url) || window.BLOG_SALES_IMAGES?.[item.url] || window.BLOG_COVER_IMAGES?.[item.url] || null})).sort((a,b) => (b.date || '').localeCompare(a.date || ''));
   const news = materials.filter(item => item.category === 'Новости');
   const topics = window.BLOG_TOPICS;
   const categories = window.BLOG_CATEGORIES;
