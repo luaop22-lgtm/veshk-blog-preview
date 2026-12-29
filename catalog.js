@@ -189,6 +189,7 @@
       const active = value ? state.categories.has(value) : !state.categories.size;
       el.classList.toggle('active', active);
       el.setAttribute('aria-pressed', String(active));
+      el.setAttribute('aria-label', value && active ? `Снять категорию «${label(value)}»` : value ? `Выбрать категорию «${label(value)}»` : 'Все категории');
       el.disabled = !!value && !active && !materials.some(item => matches(item, state.topic, new Set([value]), state.q));
       if (el.disabled) el.title = 'В тестовой подборке материалов этой категории нет';
     }

@@ -75,9 +75,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .search.open input:focus { border-bottom-width: 2px; }
 .category-row { margin-top: 16px; }
 .category-row .chips { gap: 20px; }
-.category-row .chip { min-height: 40px; padding: 6px 0; border: 0; border-radius: 0; background: transparent; font-size: 18px; }
-.category-row .chip.active { color: var(--red); background: transparent; }
-.category-row .chip:hover:not(:disabled) { color: var(--red); }
+.category-row .chip { min-height: 50px; padding: 8px 18px; border: 1px solid #afafaf; border-radius: 3px; background: #fff; font-size: 18px; }
+.category-row .chip.active { border-color: var(--red); color: var(--red); background: #fff; }
+.category-row .chip.active[data-category]:not([data-category=""])::after { content: '×'; display: inline-block; margin-left: 14px; font-size: 25px; font-weight: 300; line-height: 0.8; vertical-align: -1px; }
+.category-row .chip:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
 .summary { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 26px 0 20px; color: var(--muted); font-size: 14px; }
 .empty { padding: 34px; background: var(--pale); }
 .empty p { margin: 0 0 14px; }
