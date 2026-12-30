@@ -6,7 +6,7 @@
   --teal: #219b8d;
   --blue: #287c9c;
   --filter-blue: #3a88af;
-  --filter-active: #6ba6c0;
+  --filter-active: #b3272d;
   --pale: #f1f6f8;
 }
 
@@ -62,10 +62,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .topic-row.expanded .chips { max-height: none; overflow: visible; }
 .topic-row:not(.expanded) .chip:nth-child(n+7) { display: none; }
 .topic-toggle { flex: 0 0 50px; width: 50px; height: 50px; border: 1px solid #afafaf; border-radius: 4px; background: #fff; color: var(--ink); font-size: 30px; line-height: 1; }
-.topic-toggle:hover { border-color: var(--filter-blue); }
+.topic-toggle:hover { border-color: var(--filter-active); }
 .topic-row.expanded .topic-toggle span { display: inline-block; transform: rotate(180deg); }
 .chip { min-height: 50px; padding: 8px 20px; border: 1px solid #afafaf; border-radius: 3px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 400; white-space: nowrap; }
-.chip:hover:not(:disabled) { border-color: var(--filter-blue); }
+.chip:hover:not(:disabled) { border-color: var(--filter-active); }
 .topic-row .chip.active { border-color: var(--filter-active); background: var(--filter-active); color: #fff; }
 .chip:disabled { opacity: .38; cursor: not-allowed; }
 .chip.more { border-style: dashed; }
