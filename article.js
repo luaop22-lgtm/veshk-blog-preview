@@ -163,6 +163,7 @@
   parentLink.textContent = parent.label;
   const titleCrumb = document.createElement('span');
   titleCrumb.textContent = data.title;
+  titleCrumb.setAttribute('aria-current', 'page');
   crumbs.append(parentLink, document.createTextNode(' / '), titleCrumb);
 
   const visual = document.querySelector('#article-visual');

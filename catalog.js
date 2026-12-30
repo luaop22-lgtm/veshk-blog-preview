@@ -175,9 +175,13 @@
     else if (state.categories.size > 1) heading.textContent = 'Материалы по выбранным категориям';
     else heading.textContent = 'Все материалы блога';
     const filtered = !!params().toString();
-    document.querySelector('#listing-parent').classList.toggle('hidden', !filtered);
-    document.querySelector('#listing-parent-separator').classList.toggle('hidden', !filtered);
-    document.querySelector('#listing-crumb').textContent = heading.textContent;
+    let crumb = 'Все материалы';
+    if (state.q.trim()) crumb = 'Результаты поиска';
+    else if (state.topic && !state.categories.size) crumb = state.topic;
+    else if (!state.topic && state.categories.size === 1) crumb = [...state.categories][0];
+    else if (filtered) crumb = 'Результаты фильтрации';
+    document.querySelector('#listing-crumb').textContent = crumb;
+    document.querySelector('#listing-return').classList.toggle('hidden', !filtered);
     document.title = heading.textContent + ' — блог ВЭШ (прототип)';
   }
   function update(resetVisibleCount = false) {
